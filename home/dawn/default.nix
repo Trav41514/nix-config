@@ -5,8 +5,8 @@
   home.username = "dawn";
   home.homeDirectory = "/home/dawn";
 
+  # Packages to be installed no matter what system I am on
   home.packages = with pkgs; [
-    nixd
     vscodium.fhs
     sublime4
     sublime-merge
@@ -15,9 +15,6 @@
     filezilla
     steam
     vlc
-    handbrake
-    audacity
-    polychromatic
     ghidra
   ];
 
@@ -47,9 +44,9 @@
 
   programs.nh = {
     enable = true;
+    flake = "/home/dawn/Projects/nix-config";
     clean.enable = true;
     clean.extraArgs = "--keep 5 --keep-since 3d";
-    flake = "/home/dawn/Projects/nix-config";
   };
 
   programs.neovim = {
@@ -58,15 +55,8 @@
     vimAlias = true;
   };
 
-  programs.firefox.enable = true;
-
-  programs.obs-studio = {
+  programs.firefox = {
     enable = true;
-    plugins = with pkgs.obs-studio-plugins; [
-      obs-pipewire-audio-capture
-      obs-composite-blur
-      #obs-stroke-glow-shadow
-    ];
   };
 
   programs.nixcord = {

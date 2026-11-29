@@ -6,15 +6,6 @@
 
   networking.hostName = "workstation";
 
-  environment.systemPackages = with pkgs; [
-    wget
-    git
-    htop
-    neovim
-    openrazer-daemon
-    lact
-  ];
-
   nixpkgs.config.permittedInsecurePackages = [
     "openssl-1.1.1w"
   ];
