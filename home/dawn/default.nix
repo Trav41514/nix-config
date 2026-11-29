@@ -80,11 +80,11 @@
     };
     config.plugins = {
       betterGifPicker.enable = true;
+      betterYoutubeEmbeds.enable = true;
       characterCounter.enable = true;
       clearUrls.enable = true;
       crashHandler.enable = true;
       fixImagesQuality.enable = true;
-      fixYoutubeEmbeds.enable = true;
       iLoveSpam.enable = true;
       memberCount.enable = true;
       messageLogger.enable = true;
@@ -96,7 +96,6 @@
       usrbg.enable = true;
       volumeBooster.enable = true;
       webScreenShareFixes.enable = true;
-      youtubeAdblock.enable = true;
     };
   };
 }
