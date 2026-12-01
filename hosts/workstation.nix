@@ -1,8 +1,8 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   system.stateVersion = "26.05";
 
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  nixpkgs.hostPlatform = "x86_64-linux";
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   hardware.enableRedistributableFirmware = true;
@@ -23,6 +23,7 @@
 
   networking.hostName = "workstation";
 
+  # Filesystem mounts
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/d9108108-d6ea-4432-b9d6-dde83677be0e";
     fsType = "ext4";
