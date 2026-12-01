@@ -2,6 +2,7 @@
 {
   flake = {
     nixosConfigurations = {
+
       workstation = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
@@ -28,6 +29,7 @@
         ];
         specialArgs = { inherit inputs; };
       };
+
       laptop = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
@@ -48,6 +50,7 @@
         ];
         specialArgs = { inherit inputs; };
       };
+      
     };
   };
 }

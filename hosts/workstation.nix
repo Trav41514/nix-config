@@ -44,18 +44,14 @@
   ];
 
   imports = [
-    # Common shared systems
     ../../system/core_nix.nix
     ../../system/core_boot_efi.nix
     ../../system/core_audio.nix
     ../../system/core_networking.nix
-    # Hardware
     ../../system/hardware_amdgpu.nix
     ../../system/hardware_razer.nix
-    # System software and settings
     ../../system/common.nix
     ../../system/desktop_plasma6.nix
-    # System services
     ../../services/ssh-server.nix
     ../../services/immich.nix
   ];

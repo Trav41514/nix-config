@@ -42,12 +42,10 @@
   ];
 
   imports = [
-    # Common shared systems
     ../../system/core_nix.nix
     ../../system/core_boot_efi.nix
     ../../system/core_audio.nix
     ../../system/core_networking.nix
-    # System software and settings
     ../../system/common.nix
     ../../system/desktop_plasma6.nix
   ];
