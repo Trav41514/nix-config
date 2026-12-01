@@ -11,5 +11,6 @@
     nixd
     wget
     neovim
+    htop
   ];
 }

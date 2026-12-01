@@ -1,8 +1,11 @@
 { pkgs, ... }:
 {
+  hardware.amdgpu.overdrive.enable = true;
+
   # GPU monitor
   services.lact.enable = true;
 
+  # Hardware accelerated video decode
   hardware.graphics = {
     extraPackages = with pkgs; [
       libva

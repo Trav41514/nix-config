@@ -3,22 +3,11 @@
 - Plasma manager
 - Home manager
 - NH needs environment variables for conveniance
-- Programs to move over:
-  * Discord
-  * VS Codium
-  * Kitty
-  * Wireshark
-  * Filezilla
-  * Steam
-  * VLC
-  * Handbrake
-  * Audacity
-  * Firefox
-  * NH
-  * NixD
-  * Nixdatifier
 
 # Global configuration
+- Copy my arch zsh dotfiles across
+  * I modified the /etc/ files as well
+
 - Move the user configured programs from the system config to the home config:
   * I want to keep the system side of the config as trimmed down and slim as I can get it
 
@@ -40,7 +29,7 @@
   * QBT
   * Jellyfin
   * Immich
-  * Nginx
+  * Nginx (reverse proxy)
 
 - lm_sensors:
   * Can only be done on the workstation
@@ -63,6 +52,8 @@
 
 - OBS Studio:
   * Verify that AV1 and GPU accelerated encoding is possible on the final system
+
+  * (Might be fixed as of https://github.com/FiniteSingularity/obs-stroke-glow-shadow/commit/19e45e535efc85a69f764158aefc7ac7da88ba4d)
   * [ 80%] Building C object CMakeFiles/obs-stroke-glow-shadow.dir/src/obs-stroke-plugin.c.o
            /build/source/src/obs-utils.c: In function 'load_shader_from_file':
            /build/source/src/obs-utils.c:117:37: error: initialization discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]

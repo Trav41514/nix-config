@@ -3,7 +3,6 @@
   home.packages = with pkgs; [
     handbrake
     audacity
-    polychromatic
   ];
 
   programs.obs-studio = {

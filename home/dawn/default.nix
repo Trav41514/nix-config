@@ -1,9 +1,12 @@
-{ inputs, config, pkgs, ... }:
+{ inputs, config, pkgs, lib, ... }:
 {
   home.stateVersion = "26.05";
 
   home.username = "dawn";
   home.homeDirectory = "/home/dawn";
+  home.sessionPath = [
+    "$HOME/.local/bin"
+  ];
 
   # Packages to be installed no matter what system I am on
   home.packages = with pkgs; [
@@ -25,7 +28,50 @@
 
   programs.home-manager.enable = true;
 
-  programs.bash.enable = true;
+  programs.zsh = {
+    enable = true;
+
+    autosuggestion.enable = false;
+    enableCompletion = true;
+
+    history = {
+      path = "$XDG_STATE_HOME/zsh/history";
+      size = 1000;
+      save = 1000;
+    };
+
+    sessionVariables = {
+      PAGER  = "less";
+      VISUAL = "nvim";
+      EDTIOR = "nvim";
+    };
+
+    shellAliases = {
+      "cd"   = "z";
+      "cdi"  = "zi";
+      "ls"   = "eza --color=auto";
+      "la"   = "eza --color=auto -la";
+      "grep" = "rg --color=auto";
+    }
+
+    initContent = let
+      zshKeyBindings = lib.mkOrder 1000 ''
+        bindkey    "^[[H"   beginning-of-line   # [Home]
+        bindkey    "^[[F"   end-of-line         # [End]
+        bindkey    "^[[3~"  delete-char         # [Del]
+        bindkey -s "^[[5~"  ""                  # [Pg Up] (do nothing)
+        bindkey -s "^[[6~"  ""                  # [Pg Dn] (do nothing)
+      '';
+      zshShellAddons = lib.mkOrder 1500 ''
+        eval "$(starship init zsh)"
+        eval "$(zoxide init zsh)"
+        eval "$(fzf --zsh)"
+      '';
+    in lib.mkMerge [
+      zshKeyBindings
+      zshShellAddons
+    ];
+  }
 
   programs.git = {
     enable = true;
@@ -51,8 +97,6 @@
 
   programs.neovim = {
     enable = true;
-    viAlias = true;
-    vimAlias = true;
   };
 
   programs.firefox = {
